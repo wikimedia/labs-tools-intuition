@@ -261,7 +261,7 @@ class Intuition {
 	 * Return the currently selected text domain.
 	 * @return string
 	 */
-	public function getDomain() : string {
+	public function getDomain(): string {
 		return $this->currentDomain;
 	}
 
@@ -271,7 +271,7 @@ class Intuition {
 	 * @param string $domain
 	 * @return bool Always true
 	 */
-	public function setDomain( string $domain ) : bool {
+	public function setDomain( string $domain ): bool {
 		$this->currentDomain = $this->normalizeDomain( $domain );
 		return true;
 	}
@@ -355,7 +355,7 @@ class Intuition {
 	 * @param string $domain
 	 * @return string
 	 */
-	protected function normalizeDomain( string $domain ) : string {
+	protected function normalizeDomain( string $domain ): string {
 		return strtolower( $domain );
 	}
 
@@ -485,7 +485,7 @@ class Intuition {
 	 * @param string $key
 	 * @return string|null
 	 */
-	public function rawMsg( string $domain, string $lang, string $key ) : ?string {
+	public function rawMsg( string $domain, string $lang, string $key ): ?string {
 		$domain = $this->normalizeDomain( $domain );
 		$lang = $this->normalizeLang( $lang );
 		// Normalise key. First character is case-insensitive.
@@ -524,7 +524,7 @@ class Intuition {
 	 * @param string $key Key of message
 	 * @return string|null
 	 */
-	protected function accessBlobWithFallback( string $domain, string $lang, string $key ) : ?string {
+	protected function accessBlobWithFallback( string $domain, string $lang, string $key ): ?string {
 		$this->ensureLoaded( $domain, $lang );
 		$msg = $this->accessBlob( $domain, $lang, $key );
 		if ( $msg === null ) {
@@ -581,7 +581,7 @@ class Intuition {
 	 * @param string[] $options Only 'domain' and 'lang' keys are used.
 	 * @return bool
 	 */
-	public function msgExists( string $key, array $options = [] ) : bool {
+	public function msgExists( string $key, array $options = [] ): bool {
 		$domain = $options['domain'] ?? $this->getDomain();
 		$lang = $options['lang'] ?? $this->getLang();
 		return $this->rawMsg( $domain, $lang, $key ) !== null;
@@ -604,7 +604,7 @@ class Intuition {
 		string $message,
 		?string $domain = null,
 		?string $lang = null
-	) : void {
+	): void {
 		$domain = Util::nonEmptyStr( $domain )
 			? $this->normalizeDomain( $domain )
 			: $this->getDomain();
@@ -626,7 +626,7 @@ class Intuition {
 		array $messagesByKey,
 		?string $domain = null,
 		?string $lang = null
-	) : void {
+	): void {
 		foreach ( $messagesByKey as $key => $message ) {
 			$this->setMsg( $key, $message, $domain, $lang );
 		}
@@ -643,7 +643,7 @@ class Intuition {
 		string $domain,
 		string $dir,
 		array $info = []
-	) : void {
+	): void {
 		$info['dir'] = $dir;
 		$this->domainInfos[ $this->normalizeDomain( $domain ) ] = $info;
 	}
@@ -654,7 +654,7 @@ class Intuition {
 	 * @param string $domain Name of domain
 	 * @param array $info
 	 */
-	public function addDomainInfo( string $domain, array $info ) : void {
+	public function addDomainInfo( string $domain, array $info ): void {
 		$domain = $this->normalizeDomain( $domain );
 		if ( isset( $this->domainInfos[ $domain ] ) ) {
 			$this->domainInfos[ $domain ] += $info;
@@ -693,7 +693,7 @@ class Intuition {
 	 * @param string $domain
 	 * @return array
 	 */
-	public function listMsgs( string $domain ) : array {
+	public function listMsgs( string $domain ): array {
 		$domain = $this->normalizeDomain( $domain );
 		$this->ensureLoaded( $domain, 'en' );
 		// Ignore load failure to allow listing of messages that
@@ -713,7 +713,7 @@ class Intuition {
 	 * @param string $lang Language code
 	 * @return string[] List of one or more language codes
 	 */
-	public function getLangFallbacks( string $lang ) : array {
+	public function getLangFallbacks( string $lang ): array {
 		if ( self::$fallbackCache === null ) {
 			// Lazy-initialize
 			self::$fallbackCache = $this->fetchLangFallbacks();
@@ -726,7 +726,7 @@ class Intuition {
 	/**
 	 * @return string[]
 	 */
-	protected function fetchLangFallbacks() : array {
+	protected function fetchLangFallbacks(): array {
 		$file = $this->localBaseDir . '/language/fallbacks.json';
 		// @codeCoverageIgnoreStart
 		if ( !is_file( $file ) || !is_readable( $file ) ) {
@@ -753,7 +753,7 @@ class Intuition {
 	 * @param string|null $lang Language code. Default: Current language.
 	 * @return string
 	 */
-	public function getLangName( ?string $lang = null ) : string {
+	public function getLangName( ?string $lang = null ): string {
 		$lang = $lang ? $this->normalizeLang( $lang ) : $this->getLang();
 		return $this->getLangNames()[$lang] ?? '';
 	}
@@ -767,7 +767,7 @@ class Intuition {
 	 *
 	 * @return string[]
 	 */
-	public function getLangNames() : array {
+	public function getLangNames(): array {
 		// Lazy-load and cache
 		if ( $this->langNames === null ) {
 			$path = $this->localBaseDir . '/language/mw-classes/Names.php';
@@ -795,7 +795,7 @@ class Intuition {
 	 * @param string|null $domain Domain. Default: Current domain.
 	 * @return string[] Language names keyed by language code
 	 */
-	public function getAvailableLangs( ?string $domain = null ) : array {
+	public function getAvailableLangs( ?string $domain = null ): array {
 		$domain = $domain ?? $this->getDomain();
 		$domainInfo = $this->getDomainInfo( $domain );
 		if ( !$domainInfo ) {
@@ -830,7 +830,7 @@ class Intuition {
 	 * @param string $code Language code
 	 * @param string $name Localized name of the language
 	 */
-	public function addAvailableLang( string $code, string $name ) : void {
+	public function addAvailableLang( string $code, string $name ): void {
 		// Initialise $this->langNames so that we can extend it
 		$this->getLangNames();
 
@@ -847,7 +847,7 @@ class Intuition {
 	 * @param string $lang Language code
 	 * @return bool
 	 */
-	protected function ensureLoaded( string $domain, string $lang ) : bool {
+	protected function ensureLoaded( string $domain, string $lang ): bool {
 		if ( isset( $this->loadedDomains[ $domain ][ $lang ] ) ) {
 			// Already tried
 			return $this->loadedDomains[ $domain ][ $lang ];
@@ -889,7 +889,7 @@ class Intuition {
 	 * @param string $file
 	 * @return bool
 	 */
-	public function loadMessageFile( string $domain, string $lang, string $file ) : bool {
+	public function loadMessageFile( string $domain, string $lang, string $file ): bool {
 		// Prefer EAFP over LBYL,
 		// for performance and to avoid race bugs.
 		$json = @file_get_contents( $file );
@@ -915,7 +915,7 @@ class Intuition {
 	 * @param string $domain
 	 * @return bool
 	 */
-	protected function isLocalDomain( string $domain ) : bool {
+	protected function isLocalDomain( string $domain ): bool {
 		$domain = $this->normalizeDomain( $domain );
 		return is_dir( $this->localBaseDir . '/language/messages/' . $domain );
 	}
@@ -934,7 +934,7 @@ class Intuition {
 		string $val,
 		int $lifetime = 2592000,
 		bool $track = TSINT_COOKIE_TRACK
-	) : bool {
+	): bool {
 		// Validate cookie name
 		$name = $this->getCookieName( $key );
 		if ( !$name ) {
@@ -963,7 +963,7 @@ class Intuition {
 	 * @param int $lifetime
 	 * @return bool Always true
 	 */
-	protected function setExpiryTrackerCookie( int $lifetime ) : bool {
+	protected function setExpiryTrackerCookie( int $lifetime ): bool {
 		$val = time() + $lifetime;
 		$this->setCookie( 'track-expire', (string)$val, $lifetime, TSINT_COOKIE_NOTRACK );
 		return true;
@@ -975,7 +975,7 @@ class Intuition {
 	 * @param int $lifetime [optional] Defaults to 30 days
 	 * @return bool Always true
 	 */
-	public function renewCookies( int $lifetime = 2592000 ) : bool {
+	public function renewCookies( int $lifetime = 2592000 ): bool {
 		foreach ( $this->getCookieNames() as $key => $name ) {
 			if ( $key === 'track-expire' ) {
 				continue;
@@ -995,7 +995,7 @@ class Intuition {
 	 *
 	 * @return bool Always true
 	 */
-	public function wipeCookies() : bool {
+	public function wipeCookies(): bool {
 		foreach ( $this->getCookieNames() as $key => $name ) {
 			$this->setCookie( $key, '', -3600, TSINT_COOKIE_NOTRACK );
 			unset( $_COOKIE[$name] );
@@ -1008,7 +1008,7 @@ class Intuition {
 	 *
 	 * @return int Unix timestamp of expiration date or 0 if not available.
 	 */
-	public function getCookieExpiration() : int {
+	public function getCookieExpiration(): int {
 		$name = $this->getCookieName( 'track-expire' );
 		return isset( $_COOKIE[$name] ) ? intval( $_COOKIE[$name] ) : 0;
 	}
@@ -1018,14 +1018,14 @@ class Intuition {
 	 *
 	 * @return int Lifetime, or 0 if expired or unavailable.
 	 */
-	public function getCookieLifetime() : int {
+	public function getCookieLifetime(): int {
 		$expire = $this->getCookieExpiration();
 		$lifetime = $expire - time();
 		// If already expired (-xxx), return 0
 		return $lifetime > 0 ? $lifetime : 0;
 	}
 
-	public function hasCookies() : bool {
+	public function hasCookies(): bool {
 		return isset( $_COOKIE[ $this->getCookieName( 'userlang' ) ] );
 	}
 
@@ -1063,7 +1063,7 @@ class Intuition {
 	 *
 	 * @return string HTML
 	 */
-	public function dashboardBacklink() : string {
+	public function dashboardBacklink(): string {
 		if ( $this->hasCookies() ) {
 			$text = $this->msg( 'bl-mysettings', 'tsintuition' );
 		} else {
@@ -1096,7 +1096,7 @@ class Intuition {
 	public function getPromoBox(
 		int $imgSize = 28,
 		$helpTranslateDomain = TSINT_HELP_CURRENT
-	) : string {
+	): string {
 		// Logo
 		if ( is_int( $imgSize ) && $imgSize > 0 ) {
 			$src = 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Tool_labs_logo.svg/'
@@ -1176,7 +1176,7 @@ class Intuition {
 	 *
 	 * @return string HTML
 	 */
-	public function getFooterLine( $helpTranslateDomain = TSINT_HELP_CURRENT ) : string {
+	public function getFooterLine( $helpTranslateDomain = TSINT_HELP_CURRENT ): string {
 		return $this->getPromoBox( 0, $helpTranslateDomain );
 	}
 
@@ -1192,7 +1192,7 @@ class Intuition {
 	 *
 	 * @return string URL
 	 */
-	public function getDashboardReturnToUrl() : string {
+	public function getDashboardReturnToUrl(): string {
 		$p = [
 			'returnto' => $_SERVER['SCRIPT_NAME'],
 			'returntoquery' => http_build_query( $_GET ),
@@ -1210,7 +1210,7 @@ class Intuition {
 	 * @param int $code [optional] Defaults to 302
 	 * @return bool
 	 */
-	public function redirectTo( $url = null, $code = 302 ) : bool {
+	public function redirectTo( $url = null, $code = 302 ): bool {
 		if ( $url === null ) {
 			$this->redirectTo = null;
 			return true;
@@ -1229,7 +1229,7 @@ class Intuition {
 		return true;
 	}
 
-	public function doRedirect() {
+	public function doRedirect(): false {
 		if ( !is_array( $this->redirectTo ) ) {
 			return false;
 		}
@@ -1238,7 +1238,7 @@ class Intuition {
 		exit;
 	}
 
-	public function isRedirecting() : bool {
+	public function isRedirecting(): bool {
 		return is_array( $this->redirectTo );
 	}
 
@@ -1246,7 +1246,7 @@ class Intuition {
 	 * @param string|string[] ...$args
 	 * @return string
 	 */
-	public function parentheses( ...$args ) : string {
+	public function parentheses( ...$args ): string {
 		$msg = call_user_func_array(
 			[ $this, 'msg' ],
 			$args
@@ -1259,7 +1259,7 @@ class Intuition {
 	 * @param string $escape Any valid format for Util::strEscape.
 	 * @return string
 	 */
-	public function parensWrap( $content, $escape = 'plain' ) : string {
+	public function parensWrap( $content, $escape = 'plain' ): string {
 		return $this->msg(
 			'parentheses',
 			[
@@ -1283,7 +1283,7 @@ class Intuition {
 		$first = null,
 		$second = null,
 		?string $lang = null
-	) : string {
+	): string {
 		// One argument or less
 		if ( $second === null ) {
 			// No arguments
@@ -1314,7 +1314,7 @@ class Intuition {
 		}
 
 		// Save current setlocale
-		$saved = setlocale( LC_ALL, 0 );
+		$saved = setlocale( LC_ALL, '0' );
 
 		// Overwrite for current language
 		setlocale( LC_ALL, $this->getLocale( $lang ) );
@@ -1342,7 +1342,7 @@ class Intuition {
 	 * choice tree.
 	 * @return bool Whether a language was set or not.
 	 */
-	protected function initLangSelect( $option = null ) : bool {
+	protected function initLangSelect( $option = null ): bool {
 		if ( $option !== null &&
 			$option !== false &&
 			$option !== '' &&
@@ -1412,7 +1412,7 @@ class Intuition {
 	 * @param array $l
 	 * @return string
 	 */
-	public function listToText( array $l ) : string {
+	public function listToText( array $l ): string {
 		$s = '';
 		$m = count( $l ) - 1;
 		if ( $m == 1 ) {
@@ -1445,7 +1445,7 @@ class Intuition {
 	 *
 	 * @return bool Always true
 	 */
-	public function refreshLang() : bool {
+	public function refreshLang(): bool {
 		$this->initLangSelect();
 		return true;
 	}
@@ -1455,7 +1455,7 @@ class Intuition {
 	 * @param string $context
 	 * @return string
 	 */
-	protected function errMsg( string $msg, string $context ) : string {
+	protected function errMsg( string $msg, string $context ): string {
 		return "[$context] $msg";
 	}
 
@@ -1466,7 +1466,7 @@ class Intuition {
 	 * @param string $context
 	 * @param int $level [optional]
 	 */
-	public function errTrigger( string $msg, string $context, int $level = E_WARNING ) : void {
+	public function errTrigger( string $msg, string $context, int $level = E_WARNING ): void {
 		$die = false;
 		$error = false;
 		$notice = false;
@@ -1526,7 +1526,7 @@ class Intuition {
 	 *  current language if missing
 	 * @return bool
 	 */
-	public function isRtl( ?string $lang = null ) : bool {
+	public function isRtl( ?string $lang = null ): bool {
 		static $rtlLanguages = null;
 
 		$lang = $lang ? $this->normalizeLang( $lang ) : $this->getLang();
@@ -1545,7 +1545,7 @@ class Intuition {
 	 * @param string|null $lang
 	 * @return string One of "ltr" or "rtl".
 	 */
-	public function getDir( ?string $lang = null ) : string {
+	public function getDir( ?string $lang = null ): string {
 		return $this->isRtl( $lang ) ? 'rtl' : 'ltr';
 	}
 

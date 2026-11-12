@@ -24,7 +24,7 @@ class Util {
 	 *  will be used instead.
 	 * @return string The escaped string.
 	 */
-	public static function strEscape( ?string $str, string $escape = 'plain' ) : string {
+	public static function strEscape( ?string $str, string $escape = 'plain' ): string {
 		switch ( $escape ) {
 			case 'html':
 			case 'htmlspecialchars':
@@ -45,7 +45,7 @@ class Util {
 	 * @param mixed $var
 	 * @return bool
 	 */
-	public static function nonEmptyStr( $var ) : bool {
+	public static function nonEmptyStr( $var ): bool {
 		return is_string( $var ) && $var !== '';
 	}
 
@@ -57,7 +57,7 @@ class Util {
 	 * @param mixed|mixed[] ...$args
 	 * @return bool
 	 */
-	public static function nonEmptyStrs( ...$args ) : bool {
+	public static function nonEmptyStrs( ...$args ): bool {
 		if ( !isset( $args[0] ) ) {
 			return false;
 		}
@@ -101,7 +101,7 @@ class Util {
 	 * @param array<string,string|int>|null $attributes [optional]
 	 * @return string HTML
 	 */
-	public static function tag( ?string $str = null, $wrapTag = 0, ?array $attributes = null ) : string {
+	public static function tag( ?string $str = null, $wrapTag = 0, ?array $attributes = null ): string {
 		$selfclose = [ 'link', 'input', 'br', 'img' ];
 
 		if ( !is_string( $str ) ) {
@@ -135,7 +135,7 @@ class Util {
 	 *  HTTP Accept-Language header. Default: Value of `$_SERVER['HTTP_ACCEPT_LANGUAGE']`.
 	 * @return array keyed by language codes with q-values as values.
 	 */
-	public static function getAcceptableLanguages( ?string $rawList = null ) : array {
+	public static function getAcceptableLanguages( ?string $rawList = null ): array {
 		// @codeCoverageIgnoreStart
 		if ( $rawList === null ) {
 			$rawList = isset( $_SERVER['HTTP_ACCEPT_LANGUAGE'] ) ?
@@ -197,7 +197,7 @@ class Util {
 	 * @param string $text
 	 * @return string HTML
 	 */
-	public static function parseExternalLinks( string $text ) : string {
+	public static function parseExternalLinks( string $text ): string {
 		static $urlProtocols = false;
 		static $counter = 0;
 		// @codeCoverageIgnoreStart
@@ -221,7 +221,7 @@ class Util {
 
 		return preg_replace_callback(
 			$extLinkBracketedRegex,
-			function ( array $bits ) use ( &$counter ) {
+			static function ( array $bits ) use ( &$counter ) {
 				// @codeCoverageIgnoreStart
 				if ( $bits[1] != '' ) {
 					return $bits[1];
@@ -247,7 +247,7 @@ class Util {
 	 * @param string $articlePath
 	 * @return string HTML
 	 */
-	public static function parseWikiLinks( string $text, string $articlePath ) : string {
+	public static function parseWikiLinks( string $text, string $articlePath ): string {
 		self::$articlePath = $articlePath;
 
 		return preg_replace_callback(
@@ -276,7 +276,7 @@ class Util {
 	 * @param string $article
 	 * @return string
 	 */
-	public static function prettyEncodedWikiUrl( string $articlePath, string $article ) : string {
+	public static function prettyEncodedWikiUrl( string $articlePath, string $article ): string {
 		$s = strtr( $article, ' ', '_' );
 		$s = urlencode( $s );
 		$s = str_ireplace(

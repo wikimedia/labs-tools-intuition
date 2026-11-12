@@ -3,11 +3,11 @@
 use Krinkle\Intuition\Intuition;
 
 /**
- * @covers Krinkle\Intuition\Intuition
+ * @covers \Krinkle\Intuition\Intuition
  */
 class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 
-	protected function setUp() : void {
+	protected function setUp(): void {
 		parent::setUp();
 
 		$this->sampleMsgs( $this->i18n );
@@ -72,12 +72,12 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 		$this->assertFalse( $this->i18n->setLang( 42 ), 'Bad value' );
 		// Language is normalized to lowercase and hyphen-separated.
 		$this->i18n->setLang( 'en_AU' );
-		$this->assertEquals( 'en-au', $this->i18n->getLang() );
+		$this->assertSame( 'en-au', $this->i18n->getLang() );
 		$this->i18n->setLang( '"bad" lang <string>' );
-		$this->assertEquals( 'bad-lang-string', $this->i18n->getLang(), 'Strip invalid characters.' );
+		$this->assertSame( 'bad-lang-string', $this->i18n->getLang(), 'Strip invalid characters.' );
 		$this->i18n->setLang( '*^-.' );
 		// Lang doesn't change from previous if new value is invalid.
-		$this->assertEquals( 'bad-lang-string', $this->i18n->getLang(), 'Only invalid characters.' );
+		$this->assertSame( 'bad-lang-string', $this->i18n->getLang(), 'Only invalid characters.' );
 	}
 
 	public function testSetDomain() {
@@ -343,8 +343,7 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 			'Message from domain directory (en)'
 		);
 
-		$this->assertSame(
-			null,
+		$this->assertNull(
 			$i18n->rawMsg( 'test', 'nl', 'unknown' ),
 			'Message from domain directory (lang: nl, unknown message)'
 		);
@@ -390,9 +389,8 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 	public function testEnsureLoaded( $domain, $lang, $message = null ) {
 		Intuition::clearCache();
 
-		$this->assertSame(
+		$this->assertNull(
 			$this->i18n->rawMsg( $domain, $lang, 'msgkey' ),
-			null,
 			$message
 		);
 	}
@@ -550,12 +548,12 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 
 	public function testListMsgs() {
 		$this->assertSame(
-			$this->i18n->listMsgs( 'test-domain' ),
-			[ 'test-value' ]
+			[ 'test-value' ],
+			$this->i18n->listMsgs( 'test-domain' )
 		);
 		$this->assertSame(
-			$this->i18n->listMsgs( 'unknown' ),
-			[]
+			[],
+			$this->i18n->listMsgs( 'unknown' )
 		);
 	}
 
@@ -565,8 +563,8 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 
 		$fallbacks = $this->i18n->getLangFallbacks( 'de-formal' );
 		$this->assertSame(
-			$fallbacks,
-			[ 'de', 'en' ]
+			[ 'de', 'en' ],
+			$fallbacks
 		);
 	}
 
@@ -635,8 +633,8 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 	}
 
 	public function testGetDir() {
-		$this->assertSame( $this->i18n->getDir( 'he' ), 'rtl' );
-		$this->assertSame( $this->i18n->getDir( 'en' ), 'ltr' );
+		$this->assertSame( 'rtl', $this->i18n->getDir( 'he' ) );
+		$this->assertSame( 'ltr', $this->i18n->getDir( 'en' ) );
 	}
 
 	public function testGetDomainInfo() {
@@ -646,8 +644,7 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 			],
 			$this->i18n->getDomainInfo( 'general' )
 		);
-		$this->assertSame(
-			false,
+		$this->assertFalse(
 			$this->i18n->getDomainInfo( '-x-unknown' )
 		);
 	}
@@ -675,8 +672,8 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 
 	public function testGetAvailableLangs() {
 		$langs = $this->i18n->getAvailableLangs( 'general' );
-		$this->assertSame( 'array', gettype( $langs ) );
-		$this->assertTrue( count( $langs ) > 3 );
+		$this->assertIsArray( $langs );
+		$this->assertGreaterThan( 3, count( $langs ) );
 		$this->assertSame( 'English', $langs['en'] );
 	}
 
@@ -760,24 +757,24 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 	}
 
 	public function testGetParamName() {
-		$this->assertSame( null, $this->i18n->getParamName( 'invalid' ) );
+		$this->assertNull( $this->i18n->getParamName( 'invalid' ) );
 		$this->assertIsString( $this->i18n->getParamName( 'userlang' ) );
 	}
 
 	public function testGetUseRequestParam() {
-		$this->assertSame( true, $this->i18n->getUseRequestParam(), 'default' );
+		$this->assertTrue( $this->i18n->getUseRequestParam(), 'default' );
 
 		$this->i18n->setUseRequestParam( true );
-		$this->assertSame( true, $this->i18n->getUseRequestParam(), 'set true' );
+		$this->assertTrue( $this->i18n->getUseRequestParam(), 'set true' );
 
 		$this->i18n->setUseRequestParam( false );
-		$this->assertSame( false, $this->i18n->getUseRequestParam(), 'set false' );
+		$this->assertFalse( $this->i18n->getUseRequestParam(), 'set false' );
 
 		$this->i18n->setUseRequestParam( 'invalid' );
-		$this->assertSame( false, $this->i18n->getUseRequestParam(), 'invalid to false' );
+		$this->assertFalse( $this->i18n->getUseRequestParam(), 'invalid to false' );
 
 		$this->i18n->setUseRequestParam( true );
-		$this->assertSame( true, $this->i18n->getUseRequestParam(), 'true after invalid' );
+		$this->assertTrue( $this->i18n->getUseRequestParam(), 'true after invalid' );
 	}
 
 	public function testAddAvailableLangUnknown() {
@@ -809,11 +806,11 @@ class IntuitionTest extends Krinkle\Intuition\IntuitionTestCase {
 	}
 
 	public function testGetPromoBox() {
-		$this->assertTrue( is_string( $this->i18n->getPromoBox() ) );
+		$this->assertIsString( $this->i18n->getPromoBox() );
 	}
 
 	public function testGetFooterLine() {
-		$this->assertTrue( is_string( $this->i18n->getFooterLine() ) );
-		$this->assertTrue( is_string( $this->i18n->getFooterLine( 'general' ) ) );
+		$this->assertIsString( $this->i18n->getFooterLine() );
+		$this->assertIsString( $this->i18n->getFooterLine( 'general' ) );
 	}
 }

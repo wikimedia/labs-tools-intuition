@@ -14,12 +14,12 @@
 		}
 	},
 	"require": {
-		"php": ">=7.2"
+		"php": ">=8.3"
 	},
 	"require-dev": {
-		"php-parallel-lint/php-parallel-lint": "^1.0.0",
-		"phpunit/phpunit": "^8.5.13",
-		"mediawiki/mediawiki-codesniffer": "32.0.0",
+		"php-parallel-lint/php-parallel-lint": "^1.4.0",
+		"phpunit/phpunit": "9.6.38",
+		"mediawiki/mediawiki-codesniffer": "52.0.0",
 		"php-coveralls/php-coveralls": "^2.4"
 	},
 	"scripts": {
@@ -34,8 +34,11 @@
 		"cover": "phpunit"
 	},
 	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
 		"platform": {
-			"php": "7.2"
+			"php": "8.3"
 		}
 	}
 }

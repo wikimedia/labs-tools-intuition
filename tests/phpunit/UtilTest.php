@@ -1,6 +1,6 @@
 <?php declare( strict_types = 1 );
 
-use Krinkle\Intuition\Util as Util;
+use Krinkle\Intuition\Util;
 use PHPUnit\Framework\TestCase;
 
 class UtilTest extends TestCase {
@@ -17,7 +17,7 @@ class UtilTest extends TestCase {
 
 	/**
 	 * @dataProvider provideStrEscape
-	 * @covers Krinkle\Intuition\Util::strEscape
+	 * @covers \Krinkle\Intuition\Util::strEscape
 	 */
 	public function testStrEscape( $expected, $str, $escape = 'plain' ) {
 		$this->assertSame(
@@ -43,12 +43,12 @@ class UtilTest extends TestCase {
 
 	/**
 	 * @dataProvider provideNonEmptyStr
-	 * @covers Krinkle\Intuition\Util::nonEmptyStr
+	 * @covers \Krinkle\Intuition\Util::nonEmptyStr
 	 */
 	public function testNonEmptyStr( $bool, $input ) {
 		$this->assertSame(
-			Util::nonEmptyStr( $input ),
-			$bool
+			$bool,
+			Util::nonEmptyStr( $input )
 		);
 	}
 
@@ -71,12 +71,12 @@ class UtilTest extends TestCase {
 
 	/**
 	 * @dataProvider provideNonEmptyStrs
-	 * @covers Krinkle\Intuition\Util::nonEmptyStrs
+	 * @covers \Krinkle\Intuition\Util::nonEmptyStrs
 	 */
 	public function testNonEmptyStrs( $bool, $inputArgs ) {
 		$this->assertSame(
-			Util::nonEmptyStrs( ...$inputArgs ),
-			$bool
+			$bool,
+			Util::nonEmptyStrs( ...$inputArgs )
 		);
 	}
 
@@ -136,7 +136,7 @@ class UtilTest extends TestCase {
 
 	/**
 	 * @dataProvider provideAcceptLanguages
-	 * @covers Krinkle\Intuition\Util::getAcceptableLanguages
+	 * @covers \Krinkle\Intuition\Util::getAcceptableLanguages
 	 */
 	public function testGetAcceptableLanguages( $data, $result, $message ) {
 		$this->assertSame(
@@ -177,7 +177,7 @@ class UtilTest extends TestCase {
 
 	/**
 	 * @dataProvider provideTag
-	 * @covers Krinkle\Intuition\Util::tag
+	 * @covers \Krinkle\Intuition\Util::tag
 	 */
 	public function testTag( $args, $expected ) {
 		$args += [ null, null, null ];
@@ -223,7 +223,7 @@ class UtilTest extends TestCase {
 				'foo <a href="https://example.org">[1]</a> baz'
 			],
 			[
-				'foo [https://example.org] baz' ,
+				'foo [https://example.org] baz',
 				'foo <a href="https://example.org">[2]</a> baz'
 			],
 		];
@@ -231,7 +231,7 @@ class UtilTest extends TestCase {
 
 	/**
 	 * @dataProvider provideParseExternalLinks
-	 * @covers Krinkle\Intuition\Util::parseExternalLinks
+	 * @covers \Krinkle\Intuition\Util::parseExternalLinks
 	 */
 	public function testParseExternalLinks( $input, $expected = null ) {
 		$this->assertSame(
@@ -263,8 +263,8 @@ class UtilTest extends TestCase {
 
 	/**
 	 * @dataProvider provideParseWikiLinks
-	 * @covers Krinkle\Intuition\Util::parseWikiLinks
-	 * @covers Krinkle\Intuition\Util::prettyEncodedWikiUrl
+	 * @covers \Krinkle\Intuition\Util::parseWikiLinks
+	 * @covers \Krinkle\Intuition\Util::prettyEncodedWikiUrl
 	 */
 	public function testParseWikiLinks( $articlePath, $input, $expected ) {
 		$this->assertSame(
