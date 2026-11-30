@@ -43,7 +43,7 @@
 	"error_tusc_failed": "Weryfikacja TUSC nie powiodła się!",
 	"error_only_commons": "Bezpośrednie przesyłanie działa tylko na Wikimedia Commons!",
 	"upload_control_text": "Sprawdź nowy tekst w formacie wiki, a następnie jeżeli wszystko jest w porządku kliknij „$1“!",
-	"error_commons_user": "Identyfikacja kto przesłał plik wymaga abyś podał w opisie swoją nazwę użytkownika na Wikimedia Commons!",
+	"error_commons_user": "Identyfikacja, kto przesłał plik, wymaga podania w opisie swojej nazwy użytkownika w Wikimedia Commons!",
 	"error_upload_users": "W okresie testowania przesyłanie jest dostępne tylko dla niektórych użytkowników!",
 	"error_upload_file": "Oryginalny plik nie może zostać pobrany.",
 	"help_intro": "Jeśli chcesz zgłosić błąd, zaproponować coś nowego lub masz pytanie, możesz użyć jednego z poniższych sposobów kontaktu:",
