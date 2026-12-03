@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Srf123",
 			"VASANTH S.N."
 		]
 	},
@@ -36,6 +37,7 @@
 	"project": "ಯೋಜನೆ",
 	"category": "ವರ್ಗ",
 	"template": "ಸಿದ್ಧವಿನ್ಯಾಸ",
+	"files": "{{PLURAL: $1|ಕಡತ|ಕಡತಗಳು}}",
 	"specialPage": "ವಿಶೇಷ ಪುಟ",
 	"helpPage": "ಸಹಾಯ ಪುಟ",
 	"projectTotals": "ಯೋಜನೆ ಮೊತ್ತಗಳು",

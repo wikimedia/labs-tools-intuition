@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Amire80",
+			"Neriah",
 			"Yona b",
 			"תומר ט"
 		]
@@ -37,7 +38,7 @@
 	"masspatrol": "MassPatrol",
 	"masspatrol-requires-userfilter": "ניטור־מרובה (MassPatrol) בוטל בגלל שנדרש מסנן משתמש אך אף מסנן לא הוגדר.",
 	"months": "ינואר, פברואר, מרץ, אפריל, מאי, יוני, יולי, אוגוסט, ספטמבר, אוקטובר, נובמבר, דצמבר",
-	"mypatrollog": "יומן רשימת מעקב",
+	"mypatrollog": "יומן שינויים בדוקים",
 	"namespace": "מרחב שם",
 	"navtoggle-tooltip": "לשנות את סרגל הצד",
 	"new-short": "חדש",
