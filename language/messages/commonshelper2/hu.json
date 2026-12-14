@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Dani",
-			"Dj"
+			"Dj",
+			"Koko1998"
 		]
 	},
 	"attention": "Figyelem",
@@ -38,7 +39,7 @@
 	"upload_submit": "Feltöltés!",
 	"target_wiki": "a célwikire",
 	"error_bot_blocked": "A feltöltőbot blokkolva van a Wikimedia Commonson.",
-	"error_upload_meta": "Nem lehet közvetlenül feltölteni, mert problémák vannak a metaadatokkal (lásd fentebb)!",
+	"error_upload_meta": "Nem lehet közvetlenül feltölteni, mert probléma van a metaadatokkal (lásd fentebb)!",
 	"error_tusc_failed": "A TUSC ellenőrzés nem sikerült!",
 	"error_only_commons": "A közvetlen feltöltés csak a Wikimedia Commons esetén működik!",
 	"upload_control_text": "Ellenőrizd az új wikiszöveget, majd kattints a „$1” gombra, ha minden rendben van!",
