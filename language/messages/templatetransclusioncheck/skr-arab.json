@@ -25,6 +25,6 @@
 	"link-edit": "لکھو",
 	"link-create": "بݨاؤ",
 	"link-complete": "مکمل رپورٹ۔ ۔ ۔",
-	"footer-stats": "تیار کردہ: $1۔ مدت: $2 {{PLURAL:$2|سیکنڈ|سیکنڈ}}۔",
+	"footer-stats": "تیار کردہ: $1۔ مدت: $2 {{PLURAL:$2|سیکنڈ|سیکنڈاں}}۔",
 	"error-language": "زبان دا نامعلوم کوڈ۔"
 }
